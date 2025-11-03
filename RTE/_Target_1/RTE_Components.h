@@ -18,10 +18,19 @@
 /* ARM::CMSIS-Compiler:STDOUT:Custom@1.1.0 */
 #define RTE_CMSIS_Compiler_STDOUT                /* CMSIS-Compiler STDOUT */
 #define RTE_CMSIS_Compiler_STDOUT_Custom         /* CMSIS-Compiler STDOUT: Custom */
-/* ARM::CMSIS:RTOS2:Keil RTX5&Source@5.9.0 */
+/* ARM::CMSIS:RTOS2:FreeRTOS&Cortex-M@11.2.0 */
 #define RTE_CMSIS_RTOS2                 /* CMSIS-RTOS2 */
-#define RTE_CMSIS_RTOS2_RTX5            /* CMSIS-RTOS2 Keil RTX5 */
-#define RTE_CMSIS_RTOS2_RTX5_SOURCE     /* CMSIS-RTOS2 Keil RTX5 Source */
+#define RTE_CMSIS_RTOS2_FreeRTOS        /* CMSIS-RTOS2 FreeRTOS */
+/* ARM::RTOS&FreeRTOS:Config&CMSIS RTOS2@11.2.0 */
+#define RTE_RTOS_FreeRTOS_CONFIG_RTOS2  /* RTOS FreeRTOS Config for CMSIS RTOS2 API */
+/* ARM::RTOS&FreeRTOS:Core&Cortex-M@11.2.0 */
+#define RTE_RTOS_FreeRTOS_CORE          /* RTOS FreeRTOS Core */
+/* ARM::RTOS&FreeRTOS:Event Groups@11.2.0 */
+#define RTE_RTOS_FreeRTOS_EVENTGROUPS   /* RTOS FreeRTOS Event Groups */
+/* ARM::RTOS&FreeRTOS:Heap&Heap_4@11.2.0 */
+#define RTE_RTOS_FreeRTOS_HEAP_4        /* RTOS FreeRTOS Heap 4 */
+/* ARM::RTOS&FreeRTOS:Timers@11.2.0 */
+#define RTE_RTOS_FreeRTOS_TIMERS        /* RTOS FreeRTOS Timers */
 /* Keil::CMSIS Driver:GPIO@1.2.0 */
 #define RTE_Drivers_GPIO0               /* Driver GPIO0 */
 /* Keil::CMSIS Driver:I2C@3.1.0 */
@@ -56,9 +65,9 @@
 /* Keil::CMSIS Driver:USB Host@2.2.0 */
 #define RTE_Drivers_USBH0               /* Driver USBH0 */
 #define RTE_Drivers_USBH1               /* Driver USBH1 */
-/* Keil::CMSIS Driver:VIO:Board@1.0.0 */
+/* Keil::CMSIS Driver:VIO:Board@2.1.0 */
 #define RTE_VIO_BOARD
-#define RTE_VIO_STM32F429I_DISC1
+#define RTE_VIO_STM32F746G_DISCO
 /* Keil::CMSIS-Compiler:File Interface:MDK-MW File System@1.0.1 */
 #define RTE_CMSIS_Compiler_File_Interface        /* CMSIS-Compiler File Interface */
 #define RTE_CMSIS_Compiler_File_Interface_MDK_MW /* CMSIS-Compiler File Interface: MDK-Middleware File System */

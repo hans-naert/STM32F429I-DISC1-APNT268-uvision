@@ -2,26 +2,23 @@
 #include "cmsis_os2.h"
 #include "GUI.h"
 #include "DIALOG.h"
+#include <stdio.h>
+#include "FreeRTOS.h"
+#include "task.h"
 
 extern WM_HWIN CreateLogViewer(void);
 /*----------------------------------------------------------------------------
  *      GUIThread: GUI Thread for Single-Task Execution Model
  *---------------------------------------------------------------------------*/
-#define GUI_THREAD_STK_SZ    (4096U)
+
 
 static void         GUIThread (void *argument);         /* thread function */
 static osThreadId_t GUIThread_tid;                      /* thread id */
-static uint64_t     GUIThread_stk[GUI_THREAD_STK_SZ/8]; /* thread stack */
 
-static const osThreadAttr_t GUIThread_attr = {
-  .stack_mem  = &GUIThread_stk[0],
-  .stack_size = sizeof(GUIThread_stk),
-  .priority   = osPriorityNormal 
-};
 
 int Init_GUIThread (void) {
 
-  GUIThread_tid = osThreadNew(GUIThread, NULL, &GUIThread_attr);
+  GUIThread_tid = osThreadNew(GUIThread, NULL, NULL);
   if (GUIThread_tid == NULL) {
     return(-1);
   }
@@ -32,11 +29,18 @@ int Init_GUIThread (void) {
 __NO_RETURN static void GUIThread (void *argument) {
   (void)argument;
 
+  printf("GUI thread: starting\r\n");
   GUI_Init();           /* Initialize the Graphics Component */
 	//GUI_DispString("Hello World!");
 	WM_HWIN hWin = CreateLogViewer();
 
   /* Add GUI setup code here */
+
+  /* Diagnostic: print available stack for this task */
+  {
+    UBaseType_t hw = uxTaskGetStackHighWaterMark(NULL);
+    printf("GUI stack high watermark (words): %lu\r\n", (unsigned long)hw);
+  }
 
   while (1) {
     

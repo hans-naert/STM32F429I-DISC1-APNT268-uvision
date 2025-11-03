@@ -485,6 +485,16 @@
               <FileType>1</FileType>
               <FilePath>.\USBH_MSC.c</FilePath>
             </File>
+            <File>
+              <FileName>freertos_hal_tick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\freertos_hal_tick.c</FilePath>
+            </File>
+            <File>
+              <FileName>freertos_hooks.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\freertos_hooks.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -706,6 +716,9 @@
           <GroupName>::Graphics</GroupName>
         </Group>
         <Group>
+          <GroupName>::RTOS</GroupName>
+        </Group>
+        <Group>
           <GroupName>::USB</GroupName>
         </Group>
       </Groups>
@@ -713,61 +726,6 @@
   </Targets>
 
   <RTE>
-    <packages>
-      <filter>
-        <targetInfos/>
-      </filter>
-      <package name="CMSIS" vendor="ARM">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="CMSIS-Compiler" vendor="ARM">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="CMSIS-Driver" vendor="ARM">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="CMSIS-Driver_STM32" vendor="ARM">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="CMSIS-RTX" vendor="ARM">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="CMSIS-View" vendor="ARM">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="MDK-Middleware" vendor="Keil">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="MDK-Middleware_Graphics" vendor="Keil">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="STM32F429I-DISC1_BSP" vendor="Keil">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-      <package name="STM32F4xx_DFP" vendor="Keil">
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
-      </package>
-    </packages>
     <gpdscs>
       <gpdsc generator="CubeMX" name="STM32CubeMX/Target_1/STM32F429I-DISC1-APNT268-uvision.cgen.yml">
         <targetInfos>
@@ -880,8 +838,38 @@
           <targetInfo name="Target_1"/>
         </targetInfos>
       </component>
-      <component Capiversion="2.3.0" Cclass="CMSIS" Cgroup="RTOS2" Csub="Keil RTX5" Cvariant="Source" Cvendor="ARM" Cversion="5.9.0" condition="RTX5" ymlID="CMSIS:RTOS2:Keil RTX5&amp;Source">
-        <package name="CMSIS-RTX" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="ARM" version="5.9.0"/>
+      <component Capiversion="2.3.0" Cclass="CMSIS" Cgroup="RTOS2" Csub="FreeRTOS" Cvariant="Cortex-M" Cvendor="ARM" Cversion="11.2.0" condition="CMSIS RTOS2 FreeRTOS CortexM" ymlID="CMSIS:RTOS2:FreeRTOS&amp;Cortex-M">
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
+        <targetInfos>
+          <targetInfo name="Target_1"/>
+        </targetInfos>
+      </component>
+      <component Cbundle="FreeRTOS" Cclass="RTOS" Cgroup="Config" Cvariant="CMSIS RTOS2" Cvendor="ARM" Cversion="11.2.0" condition="FreeRTOS Config CMSIS RTOS2" ymlID="RTOS&amp;FreeRTOS:Config&amp;CMSIS RTOS2">
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
+        <targetInfos>
+          <targetInfo name="Target_1"/>
+        </targetInfos>
+      </component>
+      <component Cbundle="FreeRTOS" Cclass="RTOS" Cgroup="Core" Cvariant="Cortex-M" Cvendor="ARM" Cversion="11.2.0" condition="FreeRTOS Core CM" ymlID="RTOS&amp;FreeRTOS:Core&amp;Cortex-M">
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
+        <targetInfos>
+          <targetInfo name="Target_1"/>
+        </targetInfos>
+      </component>
+      <component Cbundle="FreeRTOS" Cclass="RTOS" Cgroup="Event Groups" Cvendor="ARM" Cversion="11.2.0" condition="FreeRTOS Event Groups" ymlID="RTOS&amp;FreeRTOS:Event Groups">
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
+        <targetInfos>
+          <targetInfo name="Target_1"/>
+        </targetInfos>
+      </component>
+      <component Cbundle="FreeRTOS" Cclass="RTOS" Cgroup="Heap" Cvariant="Heap_4" Cvendor="ARM" Cversion="11.2.0" condition="FreeRTOS Heap" ymlID="RTOS&amp;FreeRTOS:Heap&amp;Heap_4">
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
+        <targetInfos>
+          <targetInfo name="Target_1"/>
+        </targetInfos>
+      </component>
+      <component Cbundle="FreeRTOS" Cclass="RTOS" Cgroup="Timers" Cvendor="ARM" Cversion="11.2.0" condition="FreeRTOS Timers" ymlID="RTOS&amp;FreeRTOS:Timers">
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
         <targetInfos>
           <targetInfo name="Target_1"/>
         </targetInfos>
@@ -910,8 +898,8 @@
           <targetInfo name="Target_1"/>
         </targetInfos>
       </component>
-      <component Capiversion="1.0.0" Cclass="CMSIS Driver" Cgroup="VIO" Csub="Board" Cvendor="Keil" Cversion="1.0.0" condition="STM32F429I-DISC1 GPIO" ymlID="CMSIS Driver:VIO:Board">
-        <package name="STM32F429I-DISC1_BSP" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="Keil" version="1.0.0"/>
+      <component Capiversion="1.0.0" Cclass="CMSIS Driver" Cgroup="VIO" Csub="Board" Cvendor="Keil" Cversion="2.1.0" condition="STM32F746G-DISCO GPIO" ymlID="CMSIS Driver:VIO:Board">
+        <package name="STM32F746G-DISCO_BSP" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="Keil" version="1.1.1"/>
         <targetInfos>
           <targetInfo name="Target_1"/>
         </targetInfos>
@@ -985,20 +973,16 @@
     </components>
     <files>
       <file attr="config" category="source" name="Config\RTX_Config.c" version="5.2.0">
-        <instance index="0">RTE\CMSIS\RTX_Config.c</instance>
+        <instance index="0" removed="1">RTE\CMSIS\RTX_Config.c</instance>
         <component Capiversion="2.3.0" Cclass="CMSIS" Cgroup="RTOS2" Csub="Keil RTX5" Cvariant="Source" Cvendor="ARM" Cversion="5.9.0" condition="RTX5"/>
         <package name="CMSIS-RTX" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="ARM" version="5.9.0"/>
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
+        <targetInfos/>
       </file>
       <file attr="config" category="header" name="Config\RTX_Config.h" version="5.6.0">
-        <instance index="0">RTE\CMSIS\RTX_Config.h</instance>
+        <instance index="0" removed="1">RTE\CMSIS\RTX_Config.h</instance>
         <component Capiversion="2.3.0" Cclass="CMSIS" Cgroup="RTOS2" Csub="Keil RTX5" Cvariant="Source" Cvendor="ARM" Cversion="5.9.0" condition="RTX5"/>
         <package name="CMSIS-RTX" schemaVersion="1.7.36" url="https://www.keil.com/pack/" vendor="ARM" version="5.9.0"/>
-        <targetInfos>
-          <targetInfo name="Target_1"/>
-        </targetInfos>
+        <targetInfos/>
       </file>
       <file attr="config" category="header" name="Components\FileSystem\Config\FS_Config.h" version="8.0.0">
         <instance index="0">RTE\File_System\FS_Config.h</instance>
@@ -1044,6 +1028,14 @@
         <instance index="0">RTE\Graphics\LCDConf.c</instance>
         <component Cbundle="MDK-Pro" Cclass="Graphics" Cgroup="Display" Csub="Interface Template" Cvendor="Segger" Cversion="6.32.3" condition="Graphics Core"/>
         <package name="MDK-Middleware_Graphics" schemaVersion="1.7.28" url="https://www.keil.com/pack/" vendor="Keil" version="1.3.1"/>
+        <targetInfos>
+          <targetInfo name="Target_1"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="header" name="CMSIS\RTOS2\FreeRTOS\Config\FreeRTOSConfig.h" version="10.7.0">
+        <instance index="0">RTE\RTOS\FreeRTOSConfig.h</instance>
+        <component Cbundle="FreeRTOS" Cclass="RTOS" Cgroup="Config" Cvariant="CMSIS RTOS2" Cvendor="ARM" Cversion="11.2.0" condition="FreeRTOS Config CMSIS RTOS2"/>
+        <package name="CMSIS-FreeRTOS" schemaVersion="1.7.40" url="https://www.keil.com/pack/" vendor="ARM" version="11.2.0"/>
         <targetInfos>
           <targetInfo name="Target_1"/>
         </targetInfos>

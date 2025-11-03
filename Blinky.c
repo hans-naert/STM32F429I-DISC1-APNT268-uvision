@@ -24,6 +24,7 @@
 #include "cmsis_os2.h"                  // ::CMSIS:RTOS2
 #include "cmsis_vio.h"
 #include "USBH_MSC.h"
+#include "FreeRTOS.h"
 
 static osThreadId_t tid_thrLED;         // Thread id of thread: LED
 static osThreadId_t tid_thrButton;      // Thread id of thread: Button
@@ -92,8 +93,14 @@ __NO_RETURN void app_main_thread (void *argument) {
   tid_thrLED = osThreadNew(thrLED, NULL, NULL);         // Create LED thread
   tid_thrButton = osThreadNew(thrButton, NULL, NULL);   // Create Button thread
 	
-	Init_GUIThread ();
+  printf("Free heap before GUI: %lu\r\n", (unsigned long)xPortGetFreeHeapSize());
+  {
+    int gui_rc = Init_GUIThread ();
+    printf("Init_GUIThread rc=%d\r\n", gui_rc);
+  }
+  printf("Free heap after GUI: %lu\r\n", (unsigned long)xPortGetFreeHeapSize());
 	USBH_Initialize(0);
+  printf("Free heap after USBH_Initialize: %lu\r\n", (unsigned long)xPortGetFreeHeapSize());
 
   for (;;) {                            // Loop forever
 		static unsigned int result;
