@@ -51,8 +51,16 @@ Purpose     : Display controller initialization
 */
 //
 // Define the available number of bytes available for the GUI
+// JPEG decoding requires more memory than BMP - increased from 0x4000 to 0x20000 (128KB)
 //
-#define GUI_NUMBYTES  0x4000
+#define GUI_NUMBYTES  0x10000  // 64KB for JPEG support (was 0x4000 = 16KB)
+
+//
+// Enable JPEG support
+//
+#ifndef   GUI_SUPPORT_JPEG
+  #define GUI_SUPPORT_JPEG  1
+#endif
 
 /*********************************************************************
 *
